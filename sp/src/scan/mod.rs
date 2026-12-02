@@ -1775,7 +1775,7 @@ impl<P: SpStorageProfile> crate::account::Account<P> {
                         let _ = sender.send(Notification::Sp(SpNotification::FailStartScanning {
                             message: e.to_string(),
                         }));
-                        break;
+                        return;
                     }
                 };
 
@@ -1849,7 +1849,7 @@ impl<P: SpStorageProfile> crate::account::Account<P> {
                         let _ = sender.send(Notification::Sp(SpNotification::FailScan {
                             message: e.to_string(),
                         }));
-                        break;
+                        return;
                     }
                 }
 
